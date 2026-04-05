@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IQDGTL — We Build Digital Futures</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a0f;
+  --bg2:#111118;
+  --bg3:#16161f;
+  --card:#1a1a24;
+  --card2:#1f1f2a;
+  --border:rgba(255,255,255,.07);
+  --border2:rgba(255,255,255,.12);
+  --white:#ffffff;
+  --gray:#94a3b8;
+  --gray2:#64748b;
+  --cyan:#00d4ff;
+  --purple:#a855f7;
+  --grad:linear-gradient(135deg,#00d4ff,#a855f7);
+  --grad2:linear-gradient(135deg,#06b6d4,#8b5cf6);
+  --ff:'Inter',sans-serif;
+}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{background:var(--bg);color:var(--white);font-family:var(--ff);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+/* BACKGROUND GLOW */
+.bg-glow{position:fixed;pointer-events:none;z-index:0;border-radius:50%;filter:blur(100px);opacity:.12}
+.bg-glow-1{width:600px;height:600px;background:#00d4ff;top:-200px;left:-200px;animation:glowFloat 12s ease-in-out infinite}
+.bg-glow-2{width:500px;height:500px;background:#a855f7;bottom:-100px;right:-100px;animation:glowFloat 10s ease-in-out infinite reverse}
+.bg-glow-3{width:400px;height:400px;background:#06b6d4;top:50%;left:50%;transform:translate(-50%,-50%);animation:glowFloat 14s ease-in-out infinite 2s;opacity:.06}
+@keyframes glowFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-30px) scale(1.08)}}
+
+/* CANVAS PARTICLES */
+#canvas{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.4}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 5%;height:70px;display:flex;align-items:center;justify-content:space-between;background:rgba(10,10,15,.8);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);transition:all .3s}
+.nav-left{display:flex;align-items:center;gap:.6rem}
+.nav-icon{width:32px;height:32px;background:var(--grad);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:800;color:#fff}
+.nav-logo{font-size:1.1rem;font-weight:800;color:var(--white);text-decoration:none;letter-spacing:.04em}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{color:var(--gray);text-decoration:none;font-size:.875rem;font-weight:500;transition:color .2s;position:relative}
+.nav-links a.active{color:var(--white)}
+.nav-links a.active::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:2px;background:var(--grad);border-radius:2px}
+.nav-links a:hover{color:var(--white)}
+.nav-cta{background:var(--grad);color:var(--white);text-decoration:none;font-size:.875rem;font-weight:600;padding:.6rem 1.4rem;border-radius:10px;transition:all .3s;border:none;cursor:pointer}
+.nav-cta:hover{opacity:.85;transform:translateY(-1px);box-shadow:0 8px 24px rgba(0,212,255,.25)}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 5% 80px;position:relative;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.06);border:1px solid var(--border2);border-radius:100px;padding:.45rem 1.1rem;margin-bottom:2.5rem;font-size:.8rem;color:var(--gray);letter-spacing:.02em;animation:fadeUp .8s ease both}
+.hero-badge-icon{font-size:.9rem}
+.hero-h1{font-size:clamp(3rem,7vw,6rem);font-weight:800;line-height:1.0;letter-spacing:-.03em;margin-bottom:1.25rem;animation:fadeUp .8s .1s ease both}
+.grad-text{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;background-size:200% 200%;animation:gradShift 4s ease infinite}
+@keyframes gradShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.hero-sub{font-size:1.1rem;color:var(--gray);max-width:560px;line-height:1.7;margin-bottom:2.5rem;animation:fadeUp .8s .2s ease both}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;animation:fadeUp .8s .3s ease both}
+.btn-glow{background:var(--grad);color:var(--white);text-decoration:none;font-size:.95rem;font-weight:600;padding:.85rem 2rem;border-radius:12px;transition:all .3s;display:inline-flex;align-items:center;gap:.5rem;border:none;cursor:pointer;position:relative;overflow:hidden}
+.btn-glow::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.15),transparent);opacity:0;transition:opacity .3s}
+.btn-glow:hover::before{opacity:1}
+.btn-glow:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(0,212,255,.3)}
+.btn-dark{background:rgba(255,255,255,.07);color:var(--white);text-decoration:none;font-size:.95rem;font-weight:600;padding:.85rem 2rem;border-radius:12px;border:1px solid var(--border2);transition:all .3s;display:inline-flex;align-items:center;gap:.5rem}
+.btn-dark:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
+.hero-stats{display:flex;gap:3rem;justify-content:center;margin-top:5rem;animation:fadeUp .8s .4s ease both;flex-wrap:wrap}
+.hero-stat{text-align:center}
+.hero-stat-num{font-size:2.2rem;font-weight:800;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+.hero-stat-label{font-size:.8rem;color:var(--gray2);margin-top:.3rem;font-weight:500}
+/* scroll mouse */
+.scroll-hint{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;animation:fadeUp .8s .8s ease both;z-index:1}
+.scroll-mouse{width:22px;height:34px;border:1.5px solid rgba(255,255,255,.2);border-radius:12px;position:relative;display:flex;justify-content:center}
+.scroll-wheel{width:3px;height:7px;background:rgba(255,255,255,.4);border-radius:2px;position:absolute;top:5px;animation:scrollWheel 2s ease-in-out infinite}
+@keyframes scrollWheel{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(14px)}}
+.scroll-hint-text{font-size:.65rem;color:var(--gray2);letter-spacing:.1em;text-transform:uppercase}
+
+/* LOGOS TICKER */
+.logos-section{position:relative;z-index:1;padding:2rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);overflow:hidden;background:rgba(255,255,255,.01)}
+.logos-label{text-align:center;font-size:.72rem;color:var(--gray2);letter-spacing:.12em;text-transform:uppercase;margin-bottom:1.5rem}
+.logos-track{display:flex;gap:0;white-space:nowrap;animation:logoScroll 20s linear infinite}
+.logos-track:hover{animation-play-state:paused}
+.logo-chip{display:inline-flex;align-items:center;gap:.5rem;padding:0 2.5rem;color:rgba(255,255,255,.2);font-size:.9rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;transition:color .3s}
+.logo-chip span{font-size:.5rem;opacity:.5}
+@keyframes logoScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* SERVICES */
+#services{padding:8rem 5%;position:relative;z-index:1}
+.section-center{text-align:center;margin-bottom:4rem}
+.section-tag{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--cyan);margin-bottom:1rem;opacity:.9}
+.section-h2{font-size:clamp(2rem,4vw,3rem);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-bottom:1rem}
+.section-sub{font-size:1rem;color:var(--gray);max-width:520px;margin:0 auto;line-height:1.7}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.svc-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:2rem;transition:all .4s cubic-bezier(.16,1,.3,1);cursor:default;position:relative;overflow:hidden}
+.svc-card::before{content:'';position:absolute;inset:0;border-radius:20px;background:var(--grad);opacity:0;transition:opacity .4s;z-index:0}
+.svc-card:hover{border-color:rgba(0,212,255,.3);transform:translateY(-6px);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.svc-card:hover::before{opacity:.04}
+.svc-card>*{position:relative;z-index:1}
+.svc-icon{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:1.5rem;flex-shrink:0}
+.svc-h3{font-size:1.1rem;font-weight:700;margin-bottom:.6rem;display:flex;align-items:center;gap:.5rem}
+.svc-arrow{font-size:.8rem;color:var(--cyan);opacity:0;transition:all .3s;transform:translateX(-4px)}
+.svc-card:hover .svc-arrow{opacity:1;transform:translateX(0)}
+.svc-desc{font-size:.875rem;color:var(--gray);line-height:1.7}
+.svc-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.25rem}
+.svc-tag{font-size:.68rem;color:var(--gray2);background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:100px;padding:.2rem .65rem;font-weight:500;transition:all .3s}
+.svc-card:hover .svc-tag{border-color:rgba(0,212,255,.2);color:rgba(0,212,255,.7)}
+
+/* ABOUT */
+#about{padding:8rem 5%;position:relative;z-index:1}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
+.about-visual{position:relative}
+.about-card-main{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:2.5rem;position:relative;overflow:hidden}
+.about-card-main::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad)}
+.about-glow{position:absolute;width:200px;height:200px;background:var(--cyan);border-radius:50%;filter:blur(80px);opacity:.07;top:-50px;right:-50px;pointer-events:none}
+.about-row{display:flex;justify-content:space-between;align-items:center;padding:.875rem 0;border-bottom:1px solid var(--border)}
+.about-row:last-child{border-bottom:none}
+.about-row-label{font-size:.8rem;color:var(--gray2);font-weight:500}
+.about-row-val{font-size:.875rem;font-weight:600;color:var(--white)}
+.about-row-bar{display:flex;align-items:center;gap.75rem}
+.bar-bg{width:80px;height:5px;background:rgba(255,255,255,.07);border-radius:3px;overflow:hidden}
+.bar-fill{height:100%;border-radius:3px;background:var(--grad);transition:width 1.5s cubic-bezier(.16,1,.3,1)}
+.about-badge{position:absolute;bottom:-1.5rem;right:2rem;background:var(--grad);border-radius:14px;padding:1rem 1.5rem;box-shadow:0 16px 40px rgba(0,212,255,.25)}
+.about-badge-num{font-size:1.6rem;font-weight:800;color:#fff;line-height:1}
+.about-badge-text{font-size:.7rem;color:rgba(255,255,255,.8)}
+.about-right{}
+.about-h2{font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-bottom:1.5rem}
+.about-text{font-size:.95rem;color:var(--gray);line-height:1.8;margin-bottom:1.5rem}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2rem}
+.about-stat{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.25rem}
+.about-stat-num{font-size:2rem;font-weight:800;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;margin-bottom:.3rem}
+.about-stat-label{font-size:.78rem;color:var(--gray2);font-weight:500}
+
+/* PROCESS */
+#process{padding:8rem 5%;background:var(--bg2);position:relative;z-index:1}
+.process-line{position:relative}
+.process-line::before{content:'';position:absolute;top:2rem;left:calc(1/8 * 100%);right:calc(1/8 * 100%);height:1px;background:linear-gradient(90deg,transparent,var(--cyan),var(--purple),transparent);z-index:0}
+.process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;position:relative;z-index:1;margin-top:4rem}
+.process-step{text-align:center;padding:0 .5rem}
+.process-dot-wrap{display:flex;justify-content:center;margin-bottom:1.5rem;position:relative}
+.process-dot{width:48px;height:48px;border-radius:50%;background:var(--card);border:2px solid;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.9rem;transition:all .4s;position:relative}
+.process-step:nth-child(1) .process-dot{border-color:var(--cyan);color:var(--cyan)}
+.process-step:nth-child(2) .process-dot{border-color:#818cf8;color:#818cf8}
+.process-step:nth-child(3) .process-dot{border-color:var(--purple);color:var(--purple)}
+.process-step:nth-child(4) .process-dot{border-color:#f472b6;color:#f472b6}
+.process-dot::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:1px solid currentColor;opacity:.2;animation:ringPulse 2.5s ease-in-out infinite}
+.process-step:nth-child(2) .process-dot::after{animation-delay:.6s}
+.process-step:nth-child(3) .process-dot::after{animation-delay:1.2s}
+.process-step:nth-child(4) .process-dot::after{animation-delay:1.8s}
+@keyframes ringPulse{0%,100%{transform:scale(1);opacity:.2}50%{transform:scale(1.3);opacity:0}}
+.process-h3{font-weight:700;font-size:1rem;margin-bottom:.6rem}
+.process-desc{font-size:.82rem;color:var(--gray);line-height:1.6}
+
+/* WORK */
+#work{padding:8rem 5%;position:relative;z-index:1}
+.work-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem;flex-wrap:wrap;gap:1rem}
+.work-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:1.25rem}
+.work-item{border-radius:20px;overflow:hidden;background:var(--card);border:1px solid var(--border);transition:all .4s cubic-bezier(.16,1,.3,1);cursor:default;position:relative;group:true}
+.work-item:nth-child(1){grid-column:span 7}
+.work-item:nth-child(2){grid-column:span 5}
+.work-item:nth-child(3){grid-column:span 4}
+.work-item:nth-child(4){grid-column:span 8}
+.work-item:hover{transform:translateY(-5px);box-shadow:0 24px 60px rgba(0,0,0,.5);border-color:rgba(0,212,255,.2)}
+.work-thumb{width:100%;aspect-ratio:16/10;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.work-item:nth-child(1) .work-thumb,.work-item:nth-child(4) .work-thumb{aspect-ratio:16/9}
+.wbg1{background:linear-gradient(135deg,#0f1629 0%,#1a0b2e 100%)}
+.wbg2{background:linear-gradient(135deg,#0b1a10 0%,#0a1520 100%)}
+.wbg3{background:linear-gradient(135deg,#1a0b0b 0%,#1a0b1a 100%)}
+.wbg4{background:linear-gradient(135deg,#0a1520 0%,#0f1020 100%)}
+.work-mockup{width:72%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:1rem;backdrop-filter:blur(4px);transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.work-item:hover .work-mockup{transform:translateY(-6px) scale(1.03)}
+.work-item:hover .work-thumb img{transform:scale(1.06);opacity:1}
+.wmbar{height:5px;border-radius:3px;margin-bottom:.5rem}
+.wmrow{height:7px;background:rgba(255,255,255,.08);border-radius:3px;margin:.35rem 0}
+.wmrow.s{width:70%}.wmrow.xs{width:45%}
+.wmgrid{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin-top:.4rem}
+.wmbox{height:28px;background:rgba(255,255,255,.05);border-radius:5px}
+.work-info{padding:1.25rem 1.5rem}
+.work-cat{font-size:.68rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);margin-bottom:.3rem}
+.work-title{font-weight:700;font-size:1rem}
+.work-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.8) 0%,transparent 60%);opacity:0;transition:opacity .4s;display:flex;align-items:flex-end;padding:1.5rem}
+.work-item:hover .work-overlay{opacity:1}
+.work-overlay-btn{background:var(--grad);color:#fff;font-size:.78rem;font-weight:600;padding:.5rem 1rem;border-radius:8px;transform:translateY(8px);transition:transform .3s .05s}
+.work-item:hover .work-overlay-btn{transform:translateY(0)}
+
+/* TECH */
+#tech{padding:6rem 5%;background:var(--bg2);position:relative;z-index:1}
+.tech-header{text-align:center;margin-bottom:3rem}
+.tech-grid{display:flex;flex-wrap:wrap;gap:1px;background:var(--border)}
+.tech-item{background:var(--bg2);padding:1.5rem 2rem;display:flex;align-items:center;gap:.875rem;flex:1;min-width:150px;transition:background .3s;cursor:default}
+.tech-item:hover{background:var(--card)}
+.tech-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.tech-name{font-size:.85rem;font-weight:500;color:var(--gray);transition:color .3s}
+.tech-item:hover .tech-name{color:var(--white)}
+
+/* TESTIMONIALS */
+#testimonials{padding:8rem 5%;position:relative;z-index:1}
+.testi-top{text-align:center;margin-bottom:4rem}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.testi-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:2rem;transition:all .4s;position:relative;overflow:hidden}
+.testi-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad);opacity:0;transition:opacity .4s}
+.testi-card:hover{border-color:rgba(168,85,247,.25);transform:translateY(-4px)}
+.testi-card:hover::before{opacity:1}
+.testi-quote{font-size:2.5rem;line-height:1;margin-bottom:.75rem;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;opacity:.5}
+.testi-text{font-size:.9rem;color:#cbd5e1;line-height:1.75;margin-bottom:1.5rem}
+.testi-author{display:flex;align-items:center;gap:.875rem}
+.testi-av{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;flex-shrink:0}
+.testi-name{font-weight:600;font-size:.875rem}
+.testi-role{font-size:.75rem;color:var(--gray2)}
+.testi-stars{color:#fbbf24;font-size:.8rem;letter-spacing:.1em;margin-bottom:1rem}
+
+/* CONTACT */
+#contact{padding:8rem 5%;background:var(--bg2);position:relative;z-index:1}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;margin-top:4rem}
+.contact-info-items{display:flex;flex-direction:column;gap:2rem;margin-top:2rem}
+.contact-item{display:flex;gap:1.25rem;align-items:flex-start}
+.contact-icon{width:44px;height:44px;background:var(--card);border:1px solid var(--border);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.contact-label{font-size:.72rem;color:var(--gray2);font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.2rem}
+.contact-val{font-size:.9rem;color:var(--white);font-weight:500}
+.contact-form{display:flex;flex-direction:column;gap:1.25rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.form-group{display:flex;flex-direction:column;gap:.5rem}
+.form-label{font-size:.72rem;font-weight:600;color:var(--gray2);letter-spacing:.08em;text-transform:uppercase}
+.form-input,.form-textarea,.form-select{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:.875rem 1rem;color:var(--white);font-family:var(--ff);font-size:.875rem;outline:none;transition:border-color .3s;width:100%;appearance:none}
+.form-input::placeholder,.form-textarea::placeholder{color:var(--gray2)}
+.form-input:focus,.form-textarea:focus,.form-select:focus{border-color:rgba(0,212,255,.4);box-shadow:0 0 0 3px rgba(0,212,255,.08)}
+.form-textarea{height:130px;resize:vertical}
+.form-select{cursor:pointer}
+.form-select option{background:var(--bg2)}
+
+/* CTA SECTION */
+#cta{padding:8rem 5%;text-align:center;position:relative;z-index:1;overflow:hidden}
+.cta-glow{position:absolute;width:700px;height:400px;background:radial-gradient(ellipse,rgba(0,212,255,.1) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.cta-content{position:relative;z-index:1}
+.cta-h2{font-size:clamp(2.5rem,6vw,4.5rem);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin-bottom:1.5rem}
+.cta-sub{font-size:1.05rem;color:var(--gray);max-width:500px;margin:0 auto 3rem;line-height:1.7}
+.cta-input-row{display:flex;gap:0;max-width:440px;margin:0 auto}
+.cta-input{flex:1;background:rgba(255,255,255,.05);border:1px solid var(--border2);border-right:none;border-radius:10px 0 0 10px;padding:.875rem 1.25rem;color:var(--white);font-family:var(--ff);font-size:.875rem;outline:none;transition:border-color .3s}
+.cta-input:focus{border-color:rgba(0,212,255,.4)}
+.cta-input::placeholder{color:var(--gray2)}
+.cta-btn{background:var(--grad);color:#fff;border:none;border-radius:0 10px 10px 0;padding:.875rem 1.5rem;font-family:var(--ff);font-weight:600;font-size:.875rem;cursor:pointer;transition:opacity .3s;white-space:nowrap}
+.cta-btn:hover{opacity:.85}
+
+/* FOOTER */
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:1.25rem 5%;position:relative;z-index:1}
+.footer-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-brand{display:flex;align-items:center;gap:.5rem}
+.footer-brand-icon{width:26px;height:26px;background:var(--grad);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:800;color:#fff}
+.footer-brand-name{font-size:1rem;font-weight:800;letter-spacing:.04em}
+.footer-nav{display:flex;gap:2rem}
+.footer-nav a{color:var(--gray2);text-decoration:none;font-size:.85rem;font-weight:500;transition:color .2s}
+.footer-nav a:hover{color:var(--white)}
+.footer-copy{font-size:.75rem;color:var(--gray2)}
+
+/* ANIMATIONS */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+.reveal.visible{opacity:1;transform:none}
+.reveal-left{opacity:0;transform:translateX(-32px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+.reveal-left.visible{opacity:1;transform:none}
+.reveal-right{opacity:0;transform:translateX(32px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+.reveal-right.visible{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<!-- BG GLOWS -->
+<div class="bg-glow bg-glow-1"></div>
+<div class="bg-glow bg-glow-2"></div>
+<div class="bg-glow bg-glow-3"></div>
+<canvas id="canvas"></canvas>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-left">
+    <div class="nav-icon">IQ</div>
+    <a href="#" class="nav-logo">IQDGTL</a>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Get Started</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-badge"><span class="hero-badge-icon">✦</span> Digital Excellence, Delivered</div>
+  <h1 class="hero-h1">We Build<br><span class="grad-text">Digital Futures</span></h1>
+  <p class="hero-sub">From custom web platforms to full-scale digital campaigns — we transform ideas into powerful digital experiences that drive growth.</p>
+  <div class="hero-btns">
+    <a href="#contact" class="btn-glow">Start Your Project →</a>
+    <a href="#services" class="btn-dark">Explore Services</a>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="hero-stat-num"><span class="counter" data-target="150">0</span>+</div><div class="hero-stat-label">Projects Delivered</div></div>
+    <div class="hero-stat"><div class="hero-stat-num"><span class="counter" data-target="98">0</span>%</div><div class="hero-stat-label">Client Satisfaction</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">24/7</div><div class="hero-stat-label">Support & Monitoring</div></div>
+    <div class="hero-stat"><div class="hero-stat-num"><span class="counter" data-target="5">0</span>+</div><div class="hero-stat-label">Years Experience</div></div>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+    <span class="scroll-hint-text">Scroll</span>
+  </div>
+</section>
+
+<!-- LOGOS -->
+<div class="logos-section">
+  <p class="logos-label">Trusted by companies worldwide</p>
+  <div class="logos-track" id="logos-track"></div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-center reveal">
+    <div class="section-tag">What We Do</div>
+    <h2 class="section-h2">Services Built for the <span class="grad-text">Digital Age</span></h2>
+    <p class="section-sub">Full-spectrum digital solutions, from concept to deployment and beyond.</p>
+  </div>
+  <div class="services-grid">
+    <div class="svc-card reveal" style="transition-delay:.1s">
+      <div class="svc-icon" style="background:linear-gradient(135deg,#0ea5e9,#6366f1)">💻</div>
+      <h3 class="svc-h3">Web Development <span class="svc-arrow">↗</span></h3>
+      <p class="svc-desc">Custom web applications, SPAs, and enterprise platforms built with cutting-edge technologies.</p>
+      <div class="svc-tags"><span class="svc-tag">React</span><span class="svc-tag">Next.js</span><span class="svc-tag">Node.js</span><span class="svc-tag">API</span></div>
+    </div>
+    <div class="svc-card reveal" style="transition-delay:.2s">
+      <div class="svc-icon" style="background:linear-gradient(135deg,#8b5cf6,#a855f7)">🗄️</div>
+      <h3 class="svc-h3">Hosting & Infrastructure <span class="svc-arrow">↗</span></h3>
+      <p class="svc-desc">Scalable cloud hosting, server management, and 99.9% uptime guaranteed infrastructure.</p>
+      <div class="svc-tags"><span class="svc-tag">AWS</span><span class="svc-tag">Vercel</span><span class="svc-tag">DevOps</span></div>
+    </div>
+    <div class="svc-card reveal" style="transition-delay:.3s">
+      <div class="svc-icon" style="background:linear-gradient(135deg,#ec4899,#f43f5e)">📢</div>
+      <h3 class="svc-h3">Digital Marketing <span class="svc-arrow">↗</span></h3>
+      <p class="svc-desc">Data-driven campaigns across all channels — PPC, social media, SEO, and content marketing.</p>
+      <div class="svc-tags"><span class="svc-tag">SEO</span><span class="svc-tag">PPC</span><span class="svc-tag">Social</span></div>
+    </div>
+    <div class="svc-card reveal" style="transition-delay:.4s">
+      <div class="svc-icon" style="background:linear-gradient(135deg,#f472b6,#e879a0)">🎨</div>
+      <h3 class="svc-h3">Design & Branding <span class="svc-arrow">↗</span></h3>
+      <p class="svc-desc">UI/UX design, brand identity, and creative direction that makes you unforgettable.</p>
+      <div class="svc-tags"><span class="svc-tag">UI/UX</span><span class="svc-tag">Figma</span><span class="svc-tag">Branding</span></div>
+    </div>
+    <div class="svc-card reveal" style="transition-delay:.5s">
+      <div class="svc-icon" style="background:linear-gradient(135deg,#f59e0b,#f97316)">📊</div>
+      <h3 class="svc-h3">Marketing Management <span class="svc-arrow">↗</span></h3>
+      <p class="svc-desc">Full-service marketing strategy, analytics, and campaign management for maximum ROI.</p>
+      <div class="svc-tags"><span class="svc-tag">Analytics</span><span class="svc-tag">CRO</span><span class="svc-tag">Strategy</span></div>
+    </div>
+    <div class="svc-card reveal" style="transition-delay:.6s">
+      <div class="svc-icon" style="background:linear-gradient(135deg,#06b6d4,#0ea5e9)">🚀</div>
+      <h3 class="svc-h3">Campaign Execution <span class="svc-arrow">↗</span></h3>
+      <p class="svc-desc">End-to-end campaign planning, execution, and optimization across all digital platforms.</p>
+      <div class="svc-tags"><span class="svc-tag">Launch</span><span class="svc-tag">A/B Test</span><span class="svc-tag">Growth</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-visual reveal-left">
+      <div class="about-card-main">
+        <div class="about-glow"></div>
+        <div style="font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);margin-bottom:1.5rem">Project Performance</div>
+        <div class="about-row">
+          <span class="about-row-label">Client Satisfaction</span>
+          <div class="about-row-bar" style="display:flex;align-items:center;gap:.75rem"><div class="bar-bg"><div class="bar-fill" data-width="98" style="width:0%"></div></div><span class="about-row-val" style="font-size:.8rem">98%</span></div>
+        </div>
+        <div class="about-row">
+          <span class="about-row-label">On-Time Delivery</span>
+          <div class="about-row-bar" style="display:flex;align-items:center;gap:.75rem"><div class="bar-bg"><div class="bar-fill" data-width="95" style="width:0%"></div></div><span class="about-row-val" style="font-size:.8rem">95%</span></div>
+        </div>
+        <div class="about-row">
+          <span class="about-row-label">Repeat Clients</span>
+          <div class="about-row-bar" style="display:flex;align-items:center;gap:.75rem"><div class="bar-bg"><div class="bar-fill" data-width="80" style="width:0%"></div></div><span class="about-row-val" style="font-size:.8rem">80%</span></div>
+        </div>
+        <div class="about-row">
+          <span class="about-row-label">Projects On Budget</span>
+          <div class="about-row-bar" style="display:flex;align-items:center;gap:.75rem"><div class="bar-bg"><div class="bar-fill" data-width="92" style="width:0%"></div></div><span class="about-row-val" style="font-size:.8rem">92%</span></div>
+        </div>
+      </div>
+      <div class="about-badge">
+        <div class="about-badge-num">★ 5.0</div>
+        <div class="about-badge-text">Average Rating</div>
+      </div>
+    </div>
+    <div class="about-right reveal-right" style="transition-delay:.15s">
+      <div class="section-tag">About Us</div>
+      <h2 class="about-h2">We are passionate <span class="grad-text">digital architects</span></h2>
+      <p class="about-text">Founded with the mission to bridge creative vision and technical excellence, IQDGTL has been at the forefront of digital innovation. We combine strategic thinking with hands-on execution to deliver results that matter.</p>
+      <p class="about-text">Every project is an opportunity to push boundaries and create something remarkable for our clients.</p>
+      <div class="about-stats">
+        <div class="about-stat"><div class="about-stat-num"><span class="counter" data-target="150">0</span>+</div><div class="about-stat-label">Projects Delivered</div></div>
+        <div class="about-stat"><div class="about-stat-num"><span class="counter" data-target="50">0</span>+</div><div class="about-stat-label">Happy Clients</div></div>
+        <div class="about-stat"><div class="about-stat-num"><span class="counter" data-target="5">0</span>+</div><div class="about-stat-label">Years Experience</div></div>
+        <div class="about-stat"><div class="about-stat-num"><span class="counter" data-target="15">0</span>+</div><div class="about-stat-label">Team Members</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-center reveal">
+    <div class="section-tag">How We Work</div>
+    <h2 class="section-h2">Our <span class="grad-text">Process</span></h2>
+    <p class="section-sub">A proven four-step approach that delivers results on time, every time.</p>
+  </div>
+  <div class="process-line">
+    <div class="process-steps">
+      <div class="process-step reveal" style="transition-delay:.1s">
+        <div class="process-dot-wrap"><div class="process-dot">01</div></div>
+        <h3 class="process-h3">Discovery</h3>
+        <p class="process-desc">We learn your business, goals, and audience to build a solid strategic foundation.</p>
+      </div>
+      <div class="process-step reveal" style="transition-delay:.2s">
+        <div class="process-dot-wrap"><div class="process-dot">02</div></div>
+        <h3 class="process-h3">Strategy & Design</h3>
+        <p class="process-desc">We craft a tailored roadmap with pixel-perfect prototypes you can see and feel.</p>
+      </div>
+      <div class="process-step reveal" style="transition-delay:.3s">
+        <div class="process-dot-wrap"><div class="process-dot">03</div></div>
+        <h3 class="process-h3">Build & Test</h3>
+        <p class="process-desc">Clean code, rigorous testing, and performance optimization baked in from day one.</p>
+      </div>
+      <div class="process-step reveal" style="transition-delay:.4s">
+        <div class="process-dot-wrap"><div class="process-dot">04</div></div>
+        <h3 class="process-h3">Launch & Grow</h3>
+        <p class="process-desc">We deploy, monitor, and continuously improve with ongoing support and analytics.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <div class="work-header">
+    <div>
+      <div class="section-tag reveal">Portfolio</div>
+      <h2 class="section-h2 reveal" style="transition-delay:.1s">Selected <span class="grad-text">Work</span></h2>
+    </div>
+    <a href="#contact" class="btn-dark reveal reveal-right" style="transition-delay:.2s;font-size:.85rem;padding:.7rem 1.4rem">View All Projects →</a>
+  </div>
+  <div class="work-grid">
+    <div class="work-item reveal" style="transition-delay:.1s">
+      <div class="work-thumb" style="background:#0f1629">
+        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=900&q=80" alt="Luxe Fashion Platform" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85;transition:transform .6s cubic-bezier(.16,1,.3,1)">
+        <div class="work-overlay"><div class="work-overlay-btn">View Project →</div></div>
+      </div>
+      <div class="work-info"><div class="work-cat">E-Commerce</div><div class="work-title">Luxe Fashion Platform</div></div>
+    </div>
+    <div class="work-item reveal" style="transition-delay:.2s">
+      <div class="work-thumb" style="background:#0b1a10">
+        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=900&q=80" alt="Analytics Platform" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85;transition:transform .6s cubic-bezier(.16,1,.3,1)">
+        <div class="work-overlay"><div class="work-overlay-btn">View Project →</div></div>
+      </div>
+      <div class="work-info"><div class="work-cat">SaaS / Dashboard</div><div class="work-title">Analytics Platform</div></div>
+    </div>
+    <div class="work-item reveal" style="transition-delay:.3s">
+      <div class="work-thumb" style="background:#1a0b0b">
+        <img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?w=900&q=80" alt="TechStart Rebrand" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85;transition:transform .6s cubic-bezier(.16,1,.3,1)">
+        <div class="work-overlay"><div class="work-overlay-btn">View Project →</div></div>
+      </div>
+      <div class="work-info"><div class="work-cat">Branding</div><div class="work-title">TechStart Rebrand</div></div>
+    </div>
+    <div class="work-item reveal" style="transition-delay:.4s">
+      <div class="work-thumb" style="background:#0a1520;aspect-ratio:21/8">
+        <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?w=1200&q=80" alt="FinTech Banking App" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85;transition:transform .6s cubic-bezier(.16,1,.3,1)">
+        <div class="work-overlay"><div class="work-overlay-btn">View Project →</div></div>
+      </div>
+      <div class="work-info"><div class="work-cat">Mobile App</div><div class="work-title">FinTech Banking App</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TECH STACK -->
+<section id="tech">
+  <div class="tech-header reveal">
+    <div class="section-tag">Technology</div>
+    <h2 class="section-h2">Our Tech <span class="grad-text">Stack</span></h2>
+  </div>
+  <div class="tech-grid reveal" style="transition-delay:.1s">
+    <div class="tech-item"><div class="tech-dot" style="background:#61dafb"></div><span class="tech-name">React</span></div>
+    <div class="tech-item"><div class="tech-dot" style="background:#fff"></div><span class="tech-name">Next.js</span></div>
+    <div class="tech-item"><div class="tech-dot" style="background:#3178c6"></div><span class="tech-name">TypeScript</span></div>
+    <div class="tech-item"><div class="tech-dot" style="background:#68a063"></div><span class="tech-name">Node.js</span></div>
+    <div class="tech-item"><div class="tech-dot" style="background:#38bdf8"></div><span class="tech-name">Tailwind CSS</span></div>
+    <div class="tech-item"><div class="tech-dot" style="background:#ff4000"></div><span class="tech-name">Shopify</span></div>
+    <div class="tech-item"><div class="tech-dot" style="background:#4285f4"></div><span class="tech-name">Google Ads</span></div>
+    <div class="tech-item"><div class="tech-dot" style="background:#1877f2"></div><span class="tech-name">Meta Ads</span></div>
+    <div class="tech-item"><div class="tech-dot" style="background:#f24e1e"></div><span class="tech-name">Figma</span></div>
+    <div class="tech-item"><div class="tech-dot" style="background:#ff9900"></div><span class="tech-name">AWS</span></div>
+    <div class="tech-item"><div class="tech-dot" style="background:#4ea94b"></div><span class="tech-name">MongoDB</span></div>
+    <div class="tech-item"><div class="tech-dot" style="background:#336791"></div><span class="tech-name">PostgreSQL</span></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="testi-top reveal">
+    <div class="section-tag">Client Stories</div>
+    <h2 class="section-h2">What Our Clients <span class="grad-text">Say</span></h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card reveal" style="transition-delay:.1s">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-quote">"</div>
+      <p class="testi-text">IQDGTL transformed our online presence completely. The new website generated a 240% increase in leads within the first three months. Outstanding work.</p>
+      <div class="testi-author">
+        <div class="testi-av" style="background:linear-gradient(135deg,#00d4ff,#6366f1)">AR</div>
+        <div><div class="testi-name">Ahmed Rashid</div><div class="testi-role">CEO — TechCorp ME</div></div>
+      </div>
+    </div>
+    <div class="testi-card reveal" style="transition-delay:.2s">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-quote">"</div>
+      <p class="testi-text">The team's attention to detail is unmatched. They delivered our mobile app ahead of schedule and it's been downloaded over 50,000 times.</p>
+      <div class="testi-author">
+        <div class="testi-av" style="background:linear-gradient(135deg,#a855f7,#ec4899)">SK</div>
+        <div><div class="testi-name">Sarah Klein</div><div class="testi-role">Founder — Bloom Retail</div></div>
+      </div>
+    </div>
+    <div class="testi-card reveal" style="transition-delay:.3s">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-quote">"</div>
+      <p class="testi-text">Their digital marketing strategy was a game changer. Our ROI tripled in six months and brand awareness has never been stronger.</p>
+      <div class="testi-author">
+        <div class="testi-av" style="background:linear-gradient(135deg,#06b6d4,#10b981)">MP</div>
+        <div><div class="testi-name">Maria Petrov</div><div class="testi-role">CMO — Scale Ventures</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-center reveal">
+    <div class="section-tag">Get In Touch</div>
+    <h2 class="section-h2">Let's Build Something <span class="grad-text">Great</span></h2>
+    <p class="section-sub">Ready to start your project? We'll get back to you within 24 hours.</p>
+  </div>
+  <div class="contact-grid">
+    <div class="reveal-left" style="transition-delay:.1s">
+      <p style="color:var(--gray);font-size:.95rem;line-height:1.8;margin-bottom:2rem">Tell us about your project and we'll craft a tailored proposal with no strings attached. First consultation is always free.</p>
+      <div class="contact-info-items">
+        <div class="contact-item"><div class="contact-icon">✉️</div><div><div class="contact-label">Email</div><div class="contact-val">iqdgtl@gmail.com</div></div></div>
+        <div class="contact-item"><div class="contact-icon">📍</div><div><div class="contact-label">Location</div><div class="contact-val">Limassol, Cyprus</div></div></div>
+        <div class="contact-item"><div class="contact-icon">⏱</div><div><div class="contact-label">Response Time</div><div class="contact-val">Within 24 hours</div></div></div>
+      </div>
+    </div>
+    <form id="contact-form" class="contact-form reveal-right" style="transition-delay:.2s" onsubmit="sendContactForm(event)">
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">First Name</label><input id="f-first" class="form-input" placeholder="John" type="text" required></div>
+        <div class="form-group"><label class="form-label">Last Name</label><input id="f-last" class="form-input" placeholder="Doe" type="text" required></div>
+      </div>
+      <div class="form-group"><label class="form-label">Email</label><input id="f-email" class="form-input" placeholder="john@company.com" type="email" required></div>
+      <div class="form-group">
+        <label class="form-label">Service</label>
+        <select id="f-service" class="form-select form-input">
+          <option value="">Select a service...</option>
+          <option>Web Development</option>
+          <option>Hosting & Infrastructure</option>
+          <option>Digital Marketing</option>
+          <option>Design & Branding</option>
+          <option>Campaign Execution</option>
+        </select>
+      </div>
+      <div class="form-group"><label class="form-label">Message</label><textarea id="f-msg" class="form-textarea" placeholder="Tell us about your project..." required></textarea></div>
+      <button type="submit" class="btn-glow" style="width:100%;justify-content:center">Send Message →</button>
+      <p id="form-sent" style="display:none;text-align:center;color:#10b981;font-size:.85rem;margin-top:.75rem">✓ Opening your email client — message ready to send!</p>
+    </form>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-glow"></div>
+  <div class="cta-content reveal">
+    <h2 class="cta-h2">Ready to go<br><span class="grad-text">digital?</span></h2>
+    <p class="cta-sub">Join over 50 businesses that trust IQDGTL to power their digital growth.</p>
+    <div class="cta-input-row">
+      <input class="cta-input" type="email" placeholder="Enter your email address...">
+      <button class="cta-btn">Get Started</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-bar">
+    <div class="footer-brand"><div class="footer-brand-icon">IQ</div><span class="footer-brand-name">IQDGTL</span></div>
+    <nav class="footer-nav">
+      <a href="index.html">Home</a>
+      <a href="#services">Services</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <span class="footer-copy">© 2025 IQDGTL. All rights reserved.</span>
+  </div>
+</footer>
+
+<script>
+// PARTICLES
+const canvas=document.getElementById('canvas');
+const ctx=canvas.getContext('2d');
+let W,H,pts=[];
+function resize(){W=canvas.width=innerWidth;H=canvas.height=innerHeight}
+resize();window.addEventListener('resize',resize);
+for(let i=0;i<70;i++)pts.push({x:Math.random()*2000,y:Math.random()*1200,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:Math.random()*1.2+.3,a:Math.random()*.3+.05});
+function drawPts(){
+  ctx.clearRect(0,0,W,H);
+  pts.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0||p.x>W)p.vx*=-1;
+    if(p.y<0||p.y>H)p.vy*=-1;
+    ctx.save();ctx.globalAlpha=p.a;ctx.fillStyle='#00d4ff';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();ctx.restore();
+  });
+  pts.forEach((a,i)=>pts.slice(i+1).forEach(b=>{
+    const d=Math.hypot(a.x-b.x,a.y-b.y);
+    if(d<130){ctx.save();ctx.globalAlpha=(1-d/130)*.06;ctx.strokeStyle='#00d4ff';ctx.lineWidth=.5;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.restore()}
+  }));
+  requestAnimationFrame(drawPts);
+}
+drawPts();
+
+// LOGOS
+const logos=['ACME Corp','TechFlow','Nexus Group','Bloom Retail','ScaleHQ','Orbit Labs','Vertex Co','Pulse Media'];
+const track=document.getElementById('logos-track');
+const html=logos.map(l=>`<span class="logo-chip">${l}<span>✦</span></span>`).join('');
+track.innerHTML=html+html;
+
+// SCROLL REVEAL
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}});
+},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>obs.observe(el));
+
+// COUNTERS
+function counter(el){
+  const target=+el.dataset.target,dur=1800,s=performance.now();
+  (function tick(now){const p=Math.min((now-s)/dur,1),ease=1-Math.pow(1-p,4);el.textContent=Math.round(ease*target);if(p<1)requestAnimationFrame(tick);})(s);
+}
+const cobs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){counter(e.target);cobs.unobserve(e.target)}});},{threshold:.5});
+document.querySelectorAll('.counter').forEach(c=>cobs.observe(c));
+
+// BAR ANIMATIONS
+const bobs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      document.querySelectorAll('.bar-fill').forEach(bar=>{bar.style.width=bar.dataset.width+'%'});
+      bobs.disconnect();
+    }
+  });
+},{threshold:.3});
+const aboutCard=document.querySelector('.about-card-main');
+if(aboutCard)bobs.observe(aboutCard);
+
+// CONTACT FORM → mailto
+function sendContactForm(e){
+  e.preventDefault();
+  const first=document.getElementById('f-first').value.trim();
+  const last=document.getElementById('f-last').value.trim();
+  const email=document.getElementById('f-email').value.trim();
+  const service=document.getElementById('f-service').value;
+  const msg=document.getElementById('f-msg').value.trim();
+  const subject=encodeURIComponent('New enquiry from '+first+' '+last+' — IQDGTL Website');
+  const body=encodeURIComponent(
+    'Name: '+first+' '+last+'\n'+
+    'Email: '+email+'\n'+
+    (service?'Service: '+service+'\n':'')+
+    '\nMessage:\n'+msg
+  );
+  window.location.href='mailto:iqdgtl@gmail.com?subject='+subject+'&body='+body;
+  document.getElementById('form-sent').style.display='block';
+  document.getElementById('contact-form').reset();
+}
+
+// NAV ACTIVE on scroll
+const sections=['hero','services','about','process','work','testimonials','contact'];
+window.addEventListener('scroll',()=>{
+  const sy=window.scrollY;
+  sections.forEach(id=>{
+    const el=document.getElementById(id);
+    if(!el)return;
+    const top=el.offsetTop-100,bot=top+el.offsetHeight;
+    if(sy>=top&&sy<bot){
+      document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+      const link=document.querySelector(`.nav-links a[href="#${id}"]`);
+      if(link)link.classList.add('active');
+    }
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — IQDGTL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a0f;--bg2:#111118;--bg3:#16161f;--card:#1a1a24;--card2:#1f1f2a;
+  --border:rgba(255,255,255,.07);--border2:rgba(255,255,255,.12);
+  --white:#ffffff;--gray:#94a3b8;--gray2:#64748b;
+  --cyan:#00d4ff;--purple:#a855f7;
+  --grad:linear-gradient(135deg,#00d4ff,#a855f7);
+  --ff:'Inter',sans-serif;
+}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{background:var(--bg);color:var(--white);font-family:var(--ff);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+.bg-glow{position:fixed;pointer-events:none;z-index:0;border-radius:50%;filter:blur(100px);opacity:.12}
+.bg-glow-1{width:600px;height:600px;background:#00d4ff;top:-200px;left:-200px;animation:glowFloat 12s ease-in-out infinite}
+.bg-glow-2{width:500px;height:500px;background:#a855f7;bottom:-100px;right:-100px;animation:glowFloat 10s ease-in-out infinite reverse}
+@keyframes glowFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-30px) scale(1.08)}}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 5%;height:70px;display:flex;align-items:center;justify-content:space-between;background:rgba(10,10,15,.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-left{display:flex;align-items:center;gap:.6rem}
+.nav-icon{width:32px;height:32px;background:var(--grad);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:800;color:#fff}
+.nav-logo{font-size:1.1rem;font-weight:800;color:var(--white);text-decoration:none;letter-spacing:.04em}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{color:var(--gray);text-decoration:none;font-size:.875rem;font-weight:500;transition:color .2s;position:relative}
+.nav-links a.active{color:var(--white)}
+.nav-links a.active::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:2px;background:var(--grad);border-radius:2px}
+.nav-links a:hover{color:var(--white)}
+.nav-cta{background:var(--grad);color:var(--white);text-decoration:none;font-size:.875rem;font-weight:600;padding:.6rem 1.4rem;border-radius:10px;transition:all .3s}
+.nav-cta:hover{opacity:.85;transform:translateY(-1px);box-shadow:0 8px 24px rgba(0,212,255,.25)}
+
+/* HERO */
+.page-hero{padding:160px 5% 100px;text-align:center;position:relative;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.06);border:1px solid var(--border2);border-radius:100px;padding:.45rem 1.1rem;margin-bottom:2rem;font-size:.8rem;color:var(--gray);letter-spacing:.02em}
+.page-h1{font-size:clamp(3rem,6vw,5rem);font-weight:800;letter-spacing:-.03em;line-height:1.0;margin-bottom:1.25rem}
+.grad-text{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.page-sub{font-size:1.05rem;color:var(--gray);max-width:540px;margin:0 auto;line-height:1.7}
+
+/* SECTIONS */
+section{padding:7rem 5%;position:relative;z-index:1}
+section.alt{background:var(--bg2)}
+.section-tag{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--cyan);margin-bottom:.875rem}
+.section-h2{font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-bottom:1.25rem}
+.section-sub{font-size:.95rem;color:var(--gray);line-height:1.8;max-width:600px}
+
+/* STORY */
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
+.story-text p{font-size:.95rem;color:var(--gray);line-height:1.85;margin-bottom:1.25rem}
+.story-visual{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.story-stat{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.5rem;text-align:center}
+.story-stat-num{font-size:2.2rem;font-weight:800;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;margin-bottom:.4rem}
+.story-stat-label{font-size:.78rem;color:var(--gray2);font-weight:500}
+
+/* VALUES */
+.values-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:3.5rem}
+.value-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:2rem;transition:all .4s cubic-bezier(.16,1,.3,1)}
+.value-card:hover{border-color:rgba(0,212,255,.3);transform:translateY(-5px);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.value-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:1.25rem}
+.value-h3{font-size:1rem;font-weight:700;margin-bottom:.5rem}
+.value-desc{font-size:.85rem;color:var(--gray);line-height:1.7}
+
+/* TEAM */
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3.5rem}
+.team-card{background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden;transition:all .4s cubic-bezier(.16,1,.3,1)}
+.team-card:hover{border-color:rgba(168,85,247,.3);transform:translateY(-5px);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.team-photo{height:200px;display:flex;align-items:center;justify-content:center;font-size:3.5rem;position:relative;overflow:hidden}
+.team-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,var(--card) 0%,transparent 60%)}
+.team-info{padding:1.5rem}
+.team-name{font-size:1rem;font-weight:700;margin-bottom:.25rem}
+.team-role{font-size:.78rem;color:var(--cyan);font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.75rem}
+.team-bio{font-size:.83rem;color:var(--gray);line-height:1.65}
+
+/* ANIMATIONS */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+.reveal.visible{opacity:1;transform:none}
+.reveal-left{opacity:0;transform:translateX(-32px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+.reveal-left.visible{opacity:1;transform:none}
+.reveal-right{opacity:0;transform:translateX(32px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+.reveal-right.visible{opacity:1;transform:none}
+
+/* FOOTER */
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:1.25rem 5%;position:relative;z-index:1}
+.footer-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-brand{display:flex;align-items:center;gap:.5rem}
+.footer-brand-icon{width:26px;height:26px;background:var(--grad);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:800;color:#fff}
+.footer-brand-name{font-size:1rem;font-weight:800;letter-spacing:.04em}
+.footer-nav{display:flex;gap:2rem}
+.footer-nav a{color:var(--gray2);text-decoration:none;font-size:.85rem;font-weight:500;transition:color .2s}
+.footer-nav a:hover{color:var(--white)}
+.footer-copy{font-size:.75rem;color:var(--gray2)}
+</style>
+</head>
+<body>
+
+<div class="bg-glow bg-glow-1"></div>
+<div class="bg-glow bg-glow-2"></div>
+
+<nav>
+  <div class="nav-left">
+    <div class="nav-icon">IQ</div>
+    <a href="index.html" class="nav-logo">IQDGTL</a>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="index.html#services">Services</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Get Started</a>
+</nav>
+
+<!-- HERO -->
+<div class="page-hero">
+  <div class="hero-badge">✦ Our Story</div>
+  <h1 class="page-h1">About <span class="grad-text">IQDGTL</span></h1>
+  <p class="page-sub">We're a team of digital builders, designers, and strategists on a mission to make brands unforgettable online.</p>
+</div>
+
+<!-- STORY -->
+<section class="alt">
+  <div class="story-grid">
+    <div class="reveal-left">
+      <div class="section-tag">Our Story</div>
+      <h2 class="section-h2">Built from passion,<br>driven by <span class="grad-text">results</span></h2>
+      <div class="story-text" style="margin-top:1.5rem">
+        <p>IQDGTL was founded with a single belief: that every business deserves a world-class digital presence. We started as a small team of developers and designers who were tired of seeing great products fail online because of poor execution.</p>
+        <p>Today, we operate from Limassol, Cyprus, serving clients across Europe and the Middle East. From fast-growth startups to established enterprises, we bring the same energy, care, and craftsmanship to every project.</p>
+        <p>Our approach is simple — understand the business first, then build the technology around it. No templates, no shortcuts, no compromises.</p>
+      </div>
+    </div>
+    <div class="story-visual reveal-right" style="transition-delay:.15s">
+      <div class="story-stat reveal" style="transition-delay:.2s">
+        <div class="story-stat-num">150+</div>
+        <div class="story-stat-label">Projects Delivered</div>
+      </div>
+      <div class="story-stat reveal" style="transition-delay:.3s">
+        <div class="story-stat-num">50+</div>
+        <div class="story-stat-label">Happy Clients</div>
+      </div>
+      <div class="story-stat reveal" style="transition-delay:.4s">
+        <div class="story-stat-num">5+</div>
+        <div class="story-stat-label">Years Experience</div>
+      </div>
+      <div class="story-stat reveal" style="transition-delay:.5s">
+        <div class="story-stat-num">98%</div>
+        <div class="story-stat-label">Client Satisfaction</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section>
+  <div class="section-center reveal" style="text-align:center;margin-bottom:0">
+    <div class="section-tag">What Drives Us</div>
+    <h2 class="section-h2">Our <span class="grad-text">Values</span></h2>
+    <p class="section-sub" style="margin:0 auto">The principles behind every decision we make and every line of code we write.</p>
+  </div>
+  <div class="values-grid">
+    <div class="value-card reveal" style="transition-delay:.1s">
+      <div class="value-icon" style="background:linear-gradient(135deg,#0ea5e9,#6366f1)">⚡</div>
+      <h3 class="value-h3">Innovation</h3>
+      <p class="value-desc">We stay ahead of the curve, constantly exploring new technologies and approaches to deliver cutting-edge solutions.</p>
+    </div>
+    <div class="value-card reveal" style="transition-delay:.2s">
+      <div class="value-icon" style="background:linear-gradient(135deg,#a855f7,#ec4899)">💎</div>
+      <h3 class="value-h3">Quality</h3>
+      <p class="value-desc">We obsess over every detail. From pixel-perfect design to clean, maintainable code — quality is non-negotiable.</p>
+    </div>
+    <div class="value-card reveal" style="transition-delay:.3s">
+      <div class="value-icon" style="background:linear-gradient(135deg,#10b981,#06b6d4)">📈</div>
+      <h3 class="value-h3">Results</h3>
+      <p class="value-desc">Beautiful work means nothing without impact. We measure success by the growth and outcomes we deliver for clients.</p>
+    </div>
+    <div class="value-card reveal" style="transition-delay:.4s">
+      <div class="value-icon" style="background:linear-gradient(135deg,#f59e0b,#f97316)">🤝</div>
+      <h3 class="value-h3">Partnership</h3>
+      <p class="value-desc">We don't just complete projects — we build long-term relationships. Your success is our success, full stop.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="alt">
+  <div class="reveal" style="text-align:center;margin-bottom:0">
+    <div class="section-tag">The People</div>
+    <h2 class="section-h2">Meet the <span class="grad-text">Team</span></h2>
+    <p class="section-sub" style="margin:0 auto">A small, tight-knit group of specialists who care deeply about the work they produce.</p>
+  </div>
+  <div class="team-grid">
+    <div class="team-card reveal" style="transition-delay:.1s">
+      <div class="team-photo" style="background:linear-gradient(135deg,#0f1629,#1a0b2e)">👨‍💻</div>
+      <div class="team-info">
+        <div class="team-name">Alex Karev</div>
+        <div class="team-role">Founder & Lead Developer</div>
+        <p class="team-bio">10+ years building web platforms and leading engineering teams. Passionate about performance and clean architecture.</p>
+      </div>
+    </div>
+    <div class="team-card reveal" style="transition-delay:.2s">
+      <div class="team-photo" style="background:linear-gradient(135deg,#0b1a10,#0a1520)">🎨</div>
+      <div class="team-info">
+        <div class="team-name">Sofia Marchetti</div>
+        <div class="team-role">Head of Design</div>
+        <p class="team-bio">Former agency creative director. Specialises in brand identity, UI/UX, and design systems that scale.</p>
+      </div>
+    </div>
+    <div class="team-card reveal" style="transition-delay:.3s">
+      <div class="team-photo" style="background:linear-gradient(135deg,#1a0b0b,#1a0b1a)">📊</div>
+      <div class="team-info">
+        <div class="team-name">Omar Hassan</div>
+        <div class="team-role">Digital Marketing Lead</div>
+        <p class="team-bio">Data-driven strategist with a track record of tripling ROI across paid, organic, and social channels.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-bar">
+    <div class="footer-brand"><div class="footer-brand-icon">IQ</div><span class="footer-brand-name">IQDGTL</span></div>
+    <nav class="footer-nav">
+      <a href="index.html">Home</a>
+      <a href="index.html#services">Services</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <span class="footer-copy">© 2025 IQDGTL. All rights reserved.</span>
+  </div>
+</footer>
+
+<script>
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}});
+},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
